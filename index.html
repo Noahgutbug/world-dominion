@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#080D16" />
+  <meta name="description" content="WORLD DOMINION – ein Strategiespiel um die Weltherrschaft. Offline spielbar, ohne Werbung." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Dominion" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  <title>WORLD DOMINION</title>
+  <style>
+    html,body{margin:0;height:100%;background:#080D16;color:#E2E8F0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
+    #splash{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,#0f2238 0%,#080d16 70%);z-index:100;transition:opacity .4s}
+    #splash.hide{opacity:0;pointer-events:none}
+    .splash-logo{text-align:center}.splash-title{font-weight:800;letter-spacing:.18em;font-size:22px;margin:14px 0 18px}
+    .splash-bar{width:220px;height:4px;border-radius:2px;background:rgba(148,163,184,.2);overflow:hidden;margin:0 auto}
+    .splash-fill{height:100%;width:5%;background:#38BDF8;transition:width .3s}.splash-text{color:#94A3B8;font-size:13px;margin-top:10px}
+  </style>
+</head>
+<body>
+  <div id="splash">
+    <div class="splash-logo">
+      <img src="./icons/icon.svg" alt="" width="96" height="96" />
+      <div class="splash-title">WORLD DOMINION</div>
+      <div class="splash-bar"><div class="splash-fill" id="splash-fill"></div></div>
+      <div class="splash-text" id="splash-text">Lade …</div>
+      <noscript><p>Bitte JavaScript aktivieren, um WORLD DOMINION zu spielen.</p></noscript>
+    </div>
+  </div>
+  <div id="app"></div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+import { it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { generateMap } from '../src/mapgen';
+import { createGame } from '../src/core/create';
+import { simTick } from '../src/core/tick';
+import { computeBorders } from '../src/core/derived';
+import { computeSupply, checkPockets } from '../src/core/supply';
+import { economyDay } from '../src/core/economy';
+import { processAttacks } from '../src/core/combat';
+import { aiThink } from '../src/core/ai';
+import { execCommand } from '../src/core/commands';
+const topo = JSON.parse(readFileSync('node_modules/world-atlas/countries-50m.json', 'utf8'));
+it('perf world', () => {
+  const cfg: any = { mode: 'conquest', map: { type: 'world', seed: 1, quality: 'high' }, playerCountry: '276', difficulty: 2, opponents: 200, speed: 1, victory: ['domination'], scoreRounds: 100, events: true, fog: true, startRes: 'normal', startKind: 'realistic', seed: 9, turnTimer: 0, timeLimitMin: 0 };
+  const s = createGame(cfg, generateMap(cfg.map, topo));
+  for (let i = 0; i < 300; i++) simTick(s);
+  const T = (name: string, f: () => void, k = 5) => { const t = performance.now(); for (let i = 0; i < k; i++) f(); console.log(name, ((performance.now() - t) / k).toFixed(2), 'ms'); };
+  T('borders', () => computeBorders(s));
+  T('supply', () => computeSupply(s));
+  T('economy', () => economyDay(s));
+  T('pockets', () => checkPockets(s));
+  T('attacks', () => processAttacks(s), 20);
+  console.log('attacks', s.attacks.length);
+  T('ai x10', () => { for (let k = 0; k < 10; k++) aiThink(s, s.nations[k + 1], (c) => execCommand(s, c)); }, 3);
+  const t = performance.now(); for (let i = 0; i < 500; i++) simTick(s); console.log('500 ticks', (performance.now() - t).toFixed(0), 'ms', 'attacks', s.attacks.length);
+}, 120000);
